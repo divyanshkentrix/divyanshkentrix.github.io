@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New store forecasts: Mumbai and Pune</title>
+<meta name="claude:search" content="Sales forecasts for four new quick-service restaurant sites in Mumbai, Navi Mumbai, Pune and Pimpri Chinchwad, as a site-planning platform presents them. Tabs switch between the forecast report, the month-by-month ramp-up, the effect on nearby stores, comparable existing stores and the drivers behind each estimate. Navy and teal report pages under a slim tab bar.">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#eef5fb;color:#1d2a36;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:5;background:linear-gradient(100deg,#173d5a 0%,#1e4a6b 55%,#176f74 100%);border-bottom:3px solid #1a9c9a}
+.bar{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bar b{color:#fff;font-size:17px;font-weight:700;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto}
+.tabs a{flex:none;color:#d6e8f2;text-decoration:none;font-weight:650;font-size:15px;padding:0 14px;min-height:44px;display:flex;align-items:center;border-radius:8px}
+.tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tabs a[aria-current=page]{background:#fff;color:#1e4a6b}
+.tabs a:focus-visible{outline:3px solid #5cc9c5;outline-offset:2px}
+iframe{display:block;width:100%;border:0;height:calc(100vh - 70px)}
+iframe[hidden]{display:none}
+@media(max-width:700px){.bar{gap:6px 12px}.tabs{order:3;flex-basis:100%}}
+</style>
+</head>
+<body>
+<nav aria-label="Pages"><div class="bar"><b>New store forecasts: Mumbai and Pune</b><div class="tabs"><a href="#forecast" data-p="forecast">Forecast</a><a href="#ramp-up" data-p="ramp-up">Ramp-up</a><a href="#cannibalization" data-p="cannibalization">Cannibalization</a><a href="#similar-stores" data-p="similar-stores">Similar stores</a><a href="#drivers" data-p="drivers">Sales drivers</a></div></div></nav>
+<main id="view"></main>
+<script>
+{
+const view = document.getElementById('view'), links = [...document.querySelectorAll('.tabs a')];
+const ids = links.map(a => a.dataset.p), frames = {};
+function frame(id) {
+  if (!frames[id]) {
+    const f = document.createElement('iframe');
+    f.src = id + '.html'; f.title = links.find(a => a.dataset.p === id).textContent;
+    view.appendChild(f); frames[id] = f;
+  }
+  return frames[id];
+}
+function show() {
+  const h = location.hash.slice(1), id = ids.includes(h) ? h : ids[0];
+  links.forEach(a => a.dataset.p === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  for (const k in frames) frames[k].hidden = k !== id;
+  const f = frame(id); f.hidden = false;
+  try { f.contentWindow.mtSelfFit && setTimeout(() => f.contentWindow.mtSelfFit(), 60); } catch (e) {}
+}
+addEventListener('message', e => {
+  const h = e.data && e.data.mtFrameHeight;
+  if (h > 0) for (const k in frames) if (frames[k].contentWindow === e.source) frames[k].style.height = Math.ceil(h) + 'px';
+});
+addEventListener('hashchange', () => { show(); scrollTo(0, 0); });
+show();
+}
+</script>
+</body>
+</html>
